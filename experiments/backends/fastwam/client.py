@@ -54,6 +54,8 @@ def run_sharded(socks, episodes, out, base_req, per_request=1, log=print):
             r = json.loads(line)
             if not str(r.get("failure") or "").startswith("error"):
                 done.add(ep_key(r, r["arm"]))
+            else:
+                done.discard(ep_key(r, r["arm"]))
     todo = [e for e in episodes if any(ep_key(e, a) not in done for a in arms)]
     log(f"{len(episodes)} episodes, {len(todo)} to run, {len(socks)} servers")
     q = queue.Queue()
